@@ -1,0 +1,89 @@
+.toggle, .close {
+  background: transparent;
+  border: 0;
+  color: #f2f3ed;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+.toggle {
+  position: fixed;
+  z-index: 100;
+  top: calc(28px + env(safe-area-inset-top));
+  right: 4%;
+  width: 52px;
+  height: 52px;
+  mix-blend-mode: difference;
+}
+.panel {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(720px, 100vw - 32px);
+  height: calc(100dvh - 32px);
+  max-height: none;
+  border: 0;
+  background: transparent;
+  color: white;
+  padding: 118px 16px 30px;
+  overscroll-behavior: contain;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.panel[open], .panel nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 30px;
+}
+.panel::backdrop {
+  background: #0c0c0cb8;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+:global(html):has(.panel[open]) { overflow: hidden; }
+.logo {
+  position: absolute;
+  top: 24px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+.panel nav { gap: clamp(4px, 1.3vh, 14px); }
+.panel a {
+  color: white;
+  font-size: clamp(24px, 5vh, 58px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  transition: color .2s;
+}
+.close {
+  flex: none;
+  gap: 5px;
+  width: 76px;
+  height: 76px;
+  font: 12px/1.1 Arial, sans-serif;
+  letter-spacing: .3px;
+}
+.panel a.shop, .panel a:hover, .close:hover, .toggle:hover { color: #ff526b; }
+.panel :focus-visible, .toggle:focus-visible { outline: 2px solid #ff526b; outline-offset: 7px; }
+@media (max-width: 700px) {
+  .toggle { top: calc(22px + env(safe-area-inset-top)); right: 5%; }
+}
+@media (max-height: 650px) {
+  .panel[open] { padding: 80px 12px 14px; gap: 18px; }
+  .logo { width: 50px; height: 50px; top: 12px; }
+  .close { width: 62px; height: 62px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel, .panel::backdrop {
+    opacity: 0;
+    transition: opacity .2s ease-in, display .2s allow-discrete, overlay .2s allow-discrete;
+  }
+  .panel[open], .panel[open]::backdrop { opacity: 1; transition-timing-function: ease-out; }
+  @starting-style {
+    .panel[open], .panel[open]::backdrop { opacity: 0; }
+  }
+}

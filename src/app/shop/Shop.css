@@ -168,3 +168,54 @@ h1 {
         font-size: 2.25rem;
     }
 }
+.Diino {
+    padding-bottom: clamp(40px, 7vw, 96px);
+    margin-bottom: clamp(40px, 7vw, 96px);
+    border-bottom: 1px solid #383838;
+}
+.Diino .ProductImage, .Diino .ProductInfo {
+    width: 100%;
+    min-width: 0;
+}
+.DiinoPhoto {
+    position: relative;
+    aspect-ratio: 1;
+    background: #f3f2ee;
+    border-radius: 12px;
+}
+.DiinoPhoto img { object-fit: contain; padding: 4%; }
+.DiinoViews { display: flex; gap: 12px; margin-top: 14px; }
+.DiinoViews button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 18px 6px 6px;
+    border-radius: 9px;
+    border: 1px solid #555;
+    background: transparent;
+    cursor: pointer;
+    color: white;
+    font: inherit;
+}
+.DiinoViews button[aria-pressed=true], .DiinoViews button:hover { border-color: white; }
+.DiinoViews button img { width: 44px; background: #f3f2ee; border-radius: 5px; object-fit: contain; }
+.DiinoColor { display: flex; align-items: center; gap: 10px; }
+.DiinoColor::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #39664e;
+    border: 1px solid #ffffff55;
+}
+@media (max-width: 900px) {
+    .Diino { gap: 28px; }
+    .Diino h2 { font-size: clamp(1.75rem, 7.5vw, 2.25rem); }
+    .ShopHeader { margin-bottom: 36px; }
+}
+.ProductBuy { margin-top: 22px; }
+.ProductBuy .ProductPrice { margin-bottom: 16px; }
+.ShopPage .ProductImage { min-width: 0; width: 100%; }
+.ShopPage .Thumbnail { min-width: 0; background: white; }
+.ShopPage .ProductThumbnails { gap: clamp(4px, 1vw, 12px); }
+.MainProductImage { aspect-ratio: 1; object-fit: contain; background: white; }
