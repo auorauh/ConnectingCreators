@@ -236,3 +236,6 @@
     }
 
 }
+.cart-page { width: 100%; background: #0d0d0d; color: white; }
+body:has(.cart-page) { background: #0d0d0d; }
+.cart-page .cart-item img { background: white; object-fit: contain; }

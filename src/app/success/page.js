@@ -1,3 +1,4 @@
+import ClearCart from "./ClearCart";
 import Link from "next/link";
 
 export default function SuccessPage() {
@@ -33,6 +34,7 @@ export default function SuccessPage() {
           ✓
         </div>
 
+        <ClearCart />
         <h1>Thank You!</h1>
 
         <p style={{ margin: "1rem 0 2rem" }}>

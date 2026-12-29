@@ -75,7 +75,7 @@ const ConnectingCreators = ({
 
 
   return (
-    <div className="Page">
+    <div id="home" className="Page">
       {showFocusWindow ? <FocusWindow onDismiss={dismissFocusWindow} file={file}/> : <></>}
       <div className={`infinite-scroll-container ${className}`} ref={containerRef}>
       <div 
@@ -96,7 +96,7 @@ const ConnectingCreators = ({
         <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
           <path d="M0,100 C480,0 960,0 1440,100 L1440,0 L0,0 Z" fill="#000" />
         </svg>
-        <div className="CCHeader">
+        <div id="events" className="CCHeader">
           <img className="Poster" src={'/Assets/Posters/cc14poster.jpg'} alt="CC14 Poster" />
           <div>
           RSVP for our next event
@@ -239,7 +239,7 @@ const ConnectingCreators = ({
               </div>
 
           </div>
-        <div className="ContentSecondary">
+        <div id="contact" className="ContentSecondary">
           
           <div className="InfoContainer">
             <div className="InfoTitle">
