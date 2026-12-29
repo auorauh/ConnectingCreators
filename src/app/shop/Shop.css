@@ -1,221 +1,75 @@
-@font-face {
-  font-family: 'Germanica';
-  src: url('/Assets/Fonts/Plain_Germanica.woff') format('woff');
-  font-weight: normal;
-  font-style: normal;
+@font-face{font-family:CCGothic;src:url('/Assets/Fonts/Plain_Germanica.woff') format('woff');font-display:swap}
+@font-face{font-family:CCDisplay;src:url('/Assets/Fonts/BebasNeue-Regular.ttf') format('truetype');font-display:swap}
+.ccShop{--edge:5vw;background:#fff;color:#111;min-height:100dvh;font-family:Arial,Helvetica,sans-serif;color-scheme:light}
+.ccShop button{cursor:pointer;font:inherit;color:inherit;border:0;background:none}
+.ccShop :focus-visible{outline:3px solid #ef3732;outline-offset:3px}
+.ccShop header{height:calc(108px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);display:grid;place-items:center;background:#0b0b0b;color:white;position:sticky;top:0;z-index:12}
+.ccBrand{font:clamp(26px,3.4vw,50px)/1 CCGothic,serif;white-space:nowrap}
+.ccBag{position:absolute;left:var(--edge);display:flex;align-items:center;gap:8px;font:bold 14px monospace;height:48px}
+.ccBanner{isolation:isolate;position:relative;height:clamp(215px,24vw,445px);display:flex;align-items:flex-end;justify-content:space-between;background:#222;color:#fff;padding:0 var(--edge) 2.1vw;overflow:hidden}
+.ccBanner>img{object-fit:cover;filter:grayscale(1) contrast(1.12);z-index:-2}
+.ccBanner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0009,transparent 60%),linear-gradient(0deg,#0005,transparent 70%);z-index:-1}
+.ccBanner h1{font:normal clamp(110px,15vw,280px)/.75 CCDisplay,Impact,sans-serif;letter-spacing:-.035em;display:flex;align-items:flex-start}
+.ccBanner h1 span{width:.48em;height:.48em;background:#ff3829;mask:url('/Assets/Icon.PNG') center/contain no-repeat;margin:-.07em 0 0 .015em}
+.ccSlides{display:flex;align-items:center;gap:12px;font:600 12px monospace;text-shadow:0 1px 4px #000}
+.ccSlides button,.ccShop .ccClose{font:26px/1 Arial;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff99;transition:background .2s,color .2s}
+.ccSlides button:hover{background:white;color:#111}
+.ccCollection{margin:0 var(--edge) 80px}
+.ccRule,.ccCaption,.ccShop footer{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ccRule{padding:30px 0 20px;text-transform:uppercase}
+.ccRule h2{font:bold 18px Arial;letter-spacing:-.04em}
+.ccRule sup{font:12px monospace;vertical-align:top;margin-left:3px}
+.ccRule>span,.ccShop footer,.ccInfo>span{font:12px monospace;letter-spacing:.06em;text-transform:uppercase}
+.ccGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 1.5vw}
+.ccShop .ccCard{display:block;width:100%;text-align:left}
+.ccPhoto,.ccMain{position:relative;display:block;aspect-ratio:1.14;background:#f3f3f1;overflow:hidden}
+.ccPhoto img,.ccMain img{object-fit:contain;mix-blend-mode:multiply}
+.ccPhoto img{padding:4%;transition:transform .45s ease}
+.ccPlus,.ccShop .ccClose{display:grid;place-items:center;position:absolute;bottom:16px;right:16px;border-radius:50%;background:white;width:42px;height:42px;font:24px/1 Arial}
+@media(hover:hover){.ccCard:hover .ccPhoto img{transform:scale(1.045)}.ccCard:hover .ccPlus,.ccShop .ccClose:hover{background:#111;color:#fff}}
+.ccCaption{margin:18px 0 8px;font-size:clamp(15px,1.35vw,24px);letter-spacing:-.035em}
+.ccCaption span{font:14px monospace;letter-spacing:0}
+.ccColor{display:flex;align-items:center;gap:8px;color:#555;font-size:14px}
+.ccColor i{width:12px;height:12px;border-radius:50%}
+.ccShop footer{border-top:1px solid #ddd;padding:26px var(--edge)}
+.ccDetail{margin:auto;border:0;width:min(1000px,94vw);max-height:92dvh;background:white;color:black;overscroll-behavior:contain}
+.ccDetail::backdrop{background:#000a;backdrop-filter:blur(6px)}
+html:has(.ccDetail[open]){overflow:hidden}
+.ccInside{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:4%;padding:32px}
+.ccShop .ccClose{top:10px;right:10px;bottom:auto;z-index:1;border-color:#ddd}
+.ccMain{aspect-ratio:1}
+.ccThumbs{display:flex;gap:6px;margin-top:10px}
+.ccThumbs button{width:15%;border:1px solid #ddd}
+.ccThumbs button[aria-pressed=true]{border-color:#111}
+.ccThumbs img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.ccInfo{padding:28px 0}
+.ccInfo h2{font-size:clamp(28px,3vw,42px);line-height:1.02;letter-spacing:-.055em;margin:14px 0}
+.ccInfo>p{color:#555;line-height:1.5;font-size:15px}
+.ccInfo .ProductPrice{margin:20px 0;font-weight:bold;font-size:22px}
+.ccInfo .SizeSelect,.ccInfo .PurchaseButton{display:block;padding:15px;background:#fff;color:#111;border:1px solid #aaa;width:100%;margin:8px 0 12px;border-radius:0;font:16px Arial}
+.ccInfo .PurchaseButton{background:#111;color:white;border-color:#111;font-weight:bold;text-transform:uppercase}
+.ccInfo .PurchaseButton:hover{background:#333}
+@media(max-width:720px){
+.ccInside{display:block;padding:18px}
+.ccMain{aspect-ratio:1.18}
+.ccInfo{padding:18px 0 0}
+.ccInfo h2{margin:8px 0}
+.ccInfo .ProductPrice{margin:12px 0}
+.ccCaption{flex-wrap:wrap;gap:6px}
 }
-
-body {
-  margin: 0;
-  background: #0d0d0d;
+@media(max-width:700px){
+.ccShop header{height:calc(96px + env(safe-area-inset-top))}
+.ccBrand{font-size:clamp(19px,6.1vw,34px)}
+.ccBag{gap:3px;font-size:11px}
+.ccBag svg{width:18px}
+.ccBanner{padding-bottom:20px;height:clamp(200px,52vw,310px)}
+.ccBanner h1{font-size:22vw}
+.ccSlides{gap:4px;font-size:10px}
+.ccSlides button{font-size:19px;width:34px;height:34px}
+.ccRule{padding:22px 0 15px}
+.ccRule h2{font-size:15px}
+.ccShop footer{font-size:10px}
 }
-.ShopPage {
-    height: 100%;
-    background: #0d0d0d;
-    color: white;
-    padding: 10%;
-    overflow-y: hidden;
-}
-
-h1 {
-    font-family: 'Germanica', sans-serif;
-    letter-spacing: 5px;
-}
-
-.ShopHeader {
-    text-align: center;
-    margin-bottom: 80px;
-}
-
-.ShopHeader h1 {
-    font-size: 4rem;
-    margin-bottom: 12px;
-}
-
-.ShopHeader p {
-    opacity: .75;
-    font-size: 1.1rem;
-}
-
-.ProductCard {
-    display: flex;
-    gap: 80px;
-    max-width: 1200px;
-    margin: auto;
-    align-items: center;
-}
-
-.ProductImage {
-    flex: 1;
-}
-
-.MainProductImage {
-    width: 100%;
-    display: block;
-    border-radius: 12px;
-}
-
-.ProductThumbnails {
-    display: flex;
-    gap: 16px;
-    margin-top: 20px;
-}
-
-.Thumbnail {
-    flex: 1;
-    aspect-ratio: 1;
-    border-radius: 10px;
-    overflow: hidden;
-    cursor: pointer;
-    border: 2px solid transparent;
-    transition: .2s;
-}
-
-.Thumbnail img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.Thumbnail:hover {
-    transform: translateY(-2px);
-}
-
-.Thumbnail.active {
-    border-color: white;
-}
-
-.ProductImage img {
-    width: 100%;
-    border-radius: 12px;
-    display: block;
-}
-
-.ProductInfo {
-    flex: 1;
-}
-
-.ProductCategory {
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: .8rem;
-    opacity: .6;
-    margin-bottom: 15px;
-}
-
-.ProductInfo h2 {
-    font-size: 3rem;
-    margin-bottom: 20px;
-}
-
-.ProductDescription {
-    line-height: 1.8;
-    opacity: .8;
-    margin-bottom: 30px;
-}
-
-.ProductPrice {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 30px;
-}
-
-.SizeSelect {
-    width: 100%;
-    padding: 15px;
-    margin: 10px 0 30px;
-    background: #1a1a1a;
-    color: white;
-    border: 1px solid #333;
-    border-radius: 8px;
-    font-size: 1rem;
-}
-
-.PurchaseButton {
-    width: 100%;
-    padding: 18px;
-    background: white;
-    color: black;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.PurchaseButton:hover {
-    transform: translateY(-2px);
-    opacity: .9;
-}
-
-@media (max-width: 900px) {
-    .ProductCard {
-        flex-direction: column;
-        gap: 40px;
-    }
-
-    .ShopPage {
-        padding: 80px 25px;
-    }
-
-    .ShopHeader h1 {
-        font-size: 3rem;
-    }
-
-    .ProductInfo h2 {
-        font-size: 2.25rem;
-    }
-}
-.Diino {
-    padding-bottom: clamp(40px, 7vw, 96px);
-    margin-bottom: clamp(40px, 7vw, 96px);
-    border-bottom: 1px solid #383838;
-}
-.Diino .ProductImage, .Diino .ProductInfo {
-    width: 100%;
-    min-width: 0;
-}
-.DiinoPhoto {
-    position: relative;
-    aspect-ratio: 1;
-    background: #f3f2ee;
-    border-radius: 12px;
-}
-.DiinoPhoto img { object-fit: contain; padding: 4%; }
-.DiinoViews { display: flex; gap: 12px; margin-top: 14px; }
-.DiinoViews button {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 6px 18px 6px 6px;
-    border-radius: 9px;
-    border: 1px solid #555;
-    background: transparent;
-    cursor: pointer;
-    color: white;
-    font: inherit;
-}
-.DiinoViews button[aria-pressed=true], .DiinoViews button:hover { border-color: white; }
-.DiinoViews button img { width: 44px; background: #f3f2ee; border-radius: 5px; object-fit: contain; }
-.DiinoColor { display: flex; align-items: center; gap: 10px; }
-.DiinoColor::before {
-    content: "";
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: #39664e;
-    border: 1px solid #ffffff55;
-}
-@media (max-width: 900px) {
-    .Diino { gap: 28px; }
-    .Diino h2 { font-size: clamp(1.75rem, 7.5vw, 2.25rem); }
-    .ShopHeader { margin-bottom: 36px; }
-}
-.ProductBuy { margin-top: 22px; }
-.ProductBuy .ProductPrice { margin-bottom: 16px; }
-.ShopPage .ProductImage { min-width: 0; width: 100%; }
-.ShopPage .Thumbnail { min-width: 0; background: white; }
-.ShopPage .ProductThumbnails { gap: clamp(4px, 1vw, 12px); }
-.MainProductImage { aspect-ratio: 1; object-fit: contain; background: white; }
+@media(max-width:600px){.ccGrid{grid-template-columns:1fr}.ccCaption{font-size:16px}.ccPhoto{aspect-ratio:1.05}.ccCaption span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.ccPhoto img{transition:none}}
+@media(max-width:600px){.ccBanner>img:first-child{object-position:50% 64% !important}}

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import React, { useEffect, useRef, useState } from 'react';
 import Link from "next/link";
 import "./ConnectingCreators.css";
@@ -97,7 +98,7 @@ const ConnectingCreators = ({
           <path d="M0,100 C480,0 960,0 1440,100 L1440,0 L0,0 Z" fill="#000" />
         </svg>
         <div id="events" className="CCHeader">
-          <img className="Poster" src={'/Assets/Posters/cc14poster.jpg'} alt="CC14 Poster" />
+          <Image className="Poster" src="/Assets/Posters/cc18posterqrcode.png" width={2400} height={3000} sizes="(max-width: 900px) 50vw, 20vw" alt="Connecting Creators XVIII — What’s Stopping You? December 30 at 7 PM in Provo, Utah. $10 RSVP." />
           <div>
           RSVP for our next event
           <div className="ReadMoreBtn"><a href={lumaLink} target="_blank" rel="noopener noreferrer">Learn More</a></div>
@@ -116,7 +117,7 @@ const ConnectingCreators = ({
             </div>
             <div className="InfoBtn"><a href={lumaLink} target="_blank" rel="noopener noreferrer">Our Next Meetup</a></div>
           </div>
-          <img src={"/Assets/CC/IMG_9102.jpg"} className="pageImg" alt="Meetup talking group circle" />
+          <img src={"/Assets/CC/meetup-circle.jpg"} className="pageImg" alt="Creators seated in a circle beneath studio lights at a meetup" />
           </div>
           <div className="DiscordInfo">
             Join the conversation and community on <div className="InfoBtn"><a className="DiscordLink" href={discordInvite} target="_blank" rel="noopener noreferrer"><FaDiscord/>&nbsp;Discord</a></div>

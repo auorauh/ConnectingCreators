@@ -743,3 +743,18 @@ footer {
     font-size: 5vw;
   }
 }
+
+/* Frame the meetup circle without changing the merchandise photo. */
+.pageImg[src$="/meetup-circle.jpg"] {
+  width: 56%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 68%;
+}
+
+@media (max-width: 1299px) {
+  .pageImg[src$="/meetup-circle.jpg"] {
+    width: min(100%, 840px);
+  }
+}

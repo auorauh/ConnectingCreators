@@ -5,7 +5,7 @@ export const catalog = {
     sizes: ["S","M","L","XL","2XL"], design: "1574780583496826880",
   },
   pink: {
-    name: "Connecting Creators × Pink Elephants T-Shirt", color: "Black",
+    name: "Pink Elephants x Connecting Creators", color: "Black",
     image: "/Assets/Shop/PinkElephants/front.png", cents: 5000,
     sizes: ["S","M","L","XL","2XL","3XL","4XL"], design: "1576565875958575104",
   },
